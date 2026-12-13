@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityPUBG.Scripts.UI;
 using UnityPUBG.Scripts.Utilities;
+using UnityPUBG.Scripts.Fortnite;
 
 namespace UnityPUBG.Scripts.Logic
 {
@@ -54,7 +55,7 @@ namespace UnityPUBG.Scripts.Logic
         private void SetGraphicOptions()
         {
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 60;
+            FortniteControls.Apply();
         }
 
         //10초 텀을 두고 드랍쉽 출발
