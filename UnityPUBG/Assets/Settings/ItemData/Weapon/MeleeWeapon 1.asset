@@ -19,9 +19,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 8d2762b9b06ec974687c8919c51fc34a, type: 3}
   maximumStack: 1
   defaultStack: 1
-  damage: 10
+  damage: 12
   damageType: 0
   castDelay: 0.1
-  attackCooldown: 1
-  attackRange: 1
+  attackCooldown: 0.85
+  attackRange: 1.2
   knockbackPower: 1
