@@ -11,6 +11,7 @@ using UnityPUBG.Scripts.Items;
 using UnityPUBG.Scripts.Logic;
 using UnityPUBG.Scripts.UI;
 using UnityPUBG.Scripts.Utilities;
+using UnityPUBG.Scripts.Fortnite;
 
 namespace UnityPUBG.Scripts.Entities
 {
@@ -1143,7 +1144,7 @@ namespace UnityPUBG.Scripts.Entities
         #region rpc 함수
         //어떤 모델을 선택했는지 알아와서 모델을 적용시킴
         [PunRPC]
-        private void WhatModelChoose(string modelName, string senderName)
+        private void WhatModelChoose(string modelName, string senderName, string skinId)
         {
             if (photonView.owner.NickName != senderName)
             {
@@ -1165,6 +1166,24 @@ namespace UnityPUBG.Scripts.Entities
             else
             {
                 Debug.LogError("랜덤은 안됩니다.");
+            }
+
+            FortniteSkins.ApplyCharacter(gameObject, skinId);
+        }
+
+        [PunRPC]
+        private void FortniteCosmeticSync(string skinId, string swordId)
+        {
+            FortniteSkins.ApplyCharacter(gameObject, skinId);
+            Transform melee = transform.Find("MeleeWeaponPosition");
+            if (melee != null)
+            {
+                FortniteSkins.ApplySword(melee.gameObject, swordId);
+            }
+            Transform ranged = transform.Find("RangeWeaponPosition");
+            if (ranged != null)
+            {
+                FortniteSkins.ApplySword(ranged.gameObject, swordId);
             }
         }
 
