@@ -16,6 +16,16 @@ jobs:
         with:
           lfs: true
 
+      - name: Check Unity license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::No UNITY_LICENSE secret. Open PHONE_BUILD.md, steps 2-5. Activation takes ~3 minutes from the phone."
+            exit 1
+          fi
+          echo "Unity license found. Starting build."
+
       - name: Cache Unity Library
         uses: actions/cache@v4
         with:
