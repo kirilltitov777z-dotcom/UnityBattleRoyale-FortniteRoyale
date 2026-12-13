@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using UnityPUBG.Scripts.UI;
 using UnityEngine.U2D;
 using UnityPUBG.Scripts.Utilities;
+using UnityPUBG.Scripts.Fortnite;
 using UnityPUBG.Scripts.Entities;
 using UnityEngine.InputSystem;
 using System.Linq;
@@ -535,6 +536,13 @@ namespace UnityPUBG.Scripts.Logic
                 yield break;
             }
 
+            int finalPlace = isWin ? 1 : livePlayerCount + 1;
+            int earnedEco = 0;
+            if (EcoWallet.Instance != null)
+            {
+                earnedEco = EcoWallet.Instance.AwardMatch(finalPlace, EntityManager.Instance.Players.Count);
+            }
+
             playerNameText.text = PhotonNetwork.player.NickName;
             //패배 텍스트
             if (!isWin)
@@ -555,6 +563,11 @@ namespace UnityPUBG.Scripts.Logic
             {
                 rankText.text = $"<color=yellow>#1</color>/{EntityManager.Instance.Players.Count}";
                 resultText.text = "이겼닭! 오늘 저녁은 치킨이닭!";
+            }
+
+            if (earnedEco > 0)
+            {
+                resultText.text += "\n+" + earnedEco + " " + EcoWallet.CurrencyName;
             }
 
             float fadeInTime = 2f;
