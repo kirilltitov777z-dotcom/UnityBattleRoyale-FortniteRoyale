@@ -1178,7 +1178,7 @@ namespace UnityPUBG.Scripts.Entities
             Transform melee = transform.Find("MeleeWeaponPosition");
             if (melee != null)
             {
-                FortniteSkins.ApplySword(melee.gameObject, swordId);
+                FortniteSkins.ApplyMeleeSword(melee.gameObject, swordId);
             }
             Transform ranged = transform.Find("RangeWeaponPosition");
             if (ranged != null)
