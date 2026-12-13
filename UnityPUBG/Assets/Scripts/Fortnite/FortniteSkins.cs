@@ -167,6 +167,116 @@ namespace UnityPUBG.Scripts.Fortnite
             }
         }
 
+        private static Mesh swordMesh;
+
+        /// <summary>
+        /// Кирки больше нет: в слоте ближнего боя появляется сгенерированный меч.
+        /// </summary>
+        public static void ApplyMeleeSword(GameObject target, string swordId)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            var oldRenderers = target.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < oldRenderers.Length; i++)
+            {
+                if (oldRenderers[i].name != "FortniteSword")
+                {
+                    oldRenderers[i].enabled = false;
+                }
+            }
+
+            Transform existing = target.transform.Find("FortniteSword");
+            GameObject sword;
+            if (existing != null)
+            {
+                sword = existing.gameObject;
+            }
+            else
+            {
+                sword = new GameObject("FortniteSword");
+                sword.transform.SetParent(target.transform, false);
+            }
+
+            sword.transform.localPosition = Vector3.zero;
+            sword.transform.localRotation = Quaternion.identity;
+            sword.transform.localScale = Vector3.one;
+
+            MeshFilter filter = sword.GetComponent<MeshFilter>();
+            if (filter == null)
+            {
+                filter = sword.AddComponent<MeshFilter>();
+            }
+            filter.sharedMesh = GetSwordMesh();
+
+            MeshRenderer renderer = sword.GetComponent<MeshRenderer>();
+            if (renderer == null)
+            {
+                renderer = sword.AddComponent<MeshRenderer>();
+            }
+            renderer.enabled = true;
+
+            CosmeticDef def = FindSword(swordId);
+            renderer.sharedMaterial = FortniteArt.ToonMaterial(def.primary, def.secondary, def.pattern, def.id);
+        }
+
+        private static Mesh GetSwordMesh()
+        {
+            if (swordMesh != null)
+            {
+                return swordMesh;
+            }
+
+            var verts = new System.Collections.Generic.List<Vector3>();
+            var tris = new System.Collections.Generic.List<int>();
+
+            AddBox(verts, tris, new Vector3(0f, 0f, 0.55f), new Vector3(0.10f, 0.03f, 1.10f));
+            AddBox(verts, tris, new Vector3(0f, 0f, 0.98f), new Vector3(0.06f, 0.025f, 0.16f));
+            AddBox(verts, tris, new Vector3(0f, 0f, 0.02f), new Vector3(0.42f, 0.07f, 0.10f));
+            AddBox(verts, tris, new Vector3(0f, 0f, -0.12f), new Vector3(0.07f, 0.07f, 0.28f));
+            AddBox(verts, tris, new Vector3(0f, 0f, -0.30f), new Vector3(0.12f, 0.09f, 0.09f));
+
+            swordMesh = new Mesh();
+            swordMesh.name = "FortniteSwordMesh";
+            swordMesh.SetVertices(verts);
+            swordMesh.SetTriangles(tris, 0);
+            swordMesh.RecalculateNormals();
+            swordMesh.RecalculateBounds();
+            return swordMesh;
+        }
+
+        private static void AddBox(System.Collections.Generic.List<Vector3> verts,
+            System.Collections.Generic.List<int> tris, Vector3 center, Vector3 size)
+        {
+            Vector3 h = size * 0.5f;
+            int start = verts.Count;
+
+            verts.Add(center + new Vector3(-h.x, -h.y, -h.z));
+            verts.Add(center + new Vector3(h.x, -h.y, -h.z));
+            verts.Add(center + new Vector3(h.x, h.y, -h.z));
+            verts.Add(center + new Vector3(-h.x, h.y, -h.z));
+            verts.Add(center + new Vector3(-h.x, -h.y, h.z));
+            verts.Add(center + new Vector3(h.x, -h.y, h.z));
+            verts.Add(center + new Vector3(h.x, h.y, h.z));
+            verts.Add(center + new Vector3(-h.x, h.y, h.z));
+
+            int[] faces =
+            {
+                0, 2, 1, 0, 3, 2,
+                4, 5, 6, 4, 6, 7,
+                0, 1, 5, 0, 5, 4,
+                3, 7, 6, 3, 6, 2,
+                1, 2, 6, 1, 6, 5,
+                0, 4, 7, 0, 7, 3
+            };
+            for (int i = 0; i < faces.Length; i++)
+            {
+                tris.Add(start + faces[i]);
+            }
+        }
+
         public static void ApplyAll(GameObject playerObject)
         {
             if (playerObject == null)
@@ -179,7 +289,7 @@ namespace UnityPUBG.Scripts.Fortnite
             Transform melee = playerObject.transform.Find("MeleeWeaponPosition");
             if (melee != null)
             {
-                ApplySword(melee.gameObject, EquippedSwordId);
+                ApplyMeleeSword(melee.gameObject, EquippedSwordId);
             }
 
             Transform range = playerObject.transform.Find("RangeWeaponPosition");
