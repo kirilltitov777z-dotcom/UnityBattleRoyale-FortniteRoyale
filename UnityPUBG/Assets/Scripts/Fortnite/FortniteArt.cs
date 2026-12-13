@@ -123,6 +123,10 @@ namespace UnityPUBG.Scripts.Fortnite
             Shader shader = ToonShader;
             if (shader == null)
             {
+                shader = Shader.Find("Lightweight Render Pipeline/Lit");
+            }
+            if (shader == null)
+            {
                 shader = Shader.Find("Universal Render Pipeline/Lit");
             }
             if (shader == null)
