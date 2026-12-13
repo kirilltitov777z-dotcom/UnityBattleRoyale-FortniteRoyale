@@ -19,4 +19,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 2d089cf99dd114647b788f7bac1c8785, type: 3}
   maximumStack: 1
   defaultStack: 1
-  shieldAmount: 50
+  shieldAmount: 60
