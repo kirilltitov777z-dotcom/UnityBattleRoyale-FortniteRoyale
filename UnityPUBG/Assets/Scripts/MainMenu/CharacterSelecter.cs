@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityPUBG.Scripts.Logic;
+using UnityPUBG.Scripts.Fortnite;
 
 namespace UnityPUBG.Scripts.MainMenu
 {
@@ -236,8 +237,11 @@ namespace UnityPUBG.Scripts.MainMenu
                 selectedCharacterName = selectedModel.name;
             }
 
-            //다른 플레이어들에게 내가 고른 캐릭터 모델을 알려줌
-            playerCharacter.GetComponent<PhotonView>().RPC("WhatModelChoose", PhotonTargets.Others, selectedCharacterName, PhotonNetwork.player.NickName);
+            //내 스킨을 로컬에도 적용
+            FortniteSkins.ApplyAll(playerCharacter);
+
+            //다른 플레이어들에게 캐릭터 모델과 스킨을 알려줌
+            playerCharacter.GetComponent<PhotonView>().RPC("WhatModelChoose", PhotonTargets.Others, selectedCharacterName, PhotonNetwork.player.NickName, FortniteSkins.EquippedSkinId);
 
             Destroy(gameObject);
         }
