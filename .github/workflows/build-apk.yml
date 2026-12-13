@@ -1,0 +1,55 @@
+name: Build Fortnite Royale APK
+
+on:
+  push:
+    branches: [ master, main ]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: UnityPUBG/Library
+          key: Library-UnityBattleRoyale-Android-${{ hashFiles('UnityPUBG/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-UnityBattleRoyale-Android-
+
+      - name: Build APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: UnityPUBG
+          unityVersion: 2019.2.6f1
+          targetPlatform: Android
+          buildName: FortniteRoyale
+          androidVersionCode: 2
+          allowDirtyBuild: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FortniteRoyale-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+        with:
+          tag_name: v2.0-fortnite
+          name: Fortnite Royale v2.0
+          files: build/Android/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
