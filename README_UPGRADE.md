@@ -28,6 +28,8 @@
 
 ## Как получить APK
 
+С телефона, без ПК — пошагово в **PHONE_BUILD.md**.
+
 0. Если Actions в форке выключены — включи их в Settings → Actions → Allow all actions.
 1. Запусти workflow **Get Unity Activation File** (Actions → Run workflow).
 2. Скачай `.alf` из артефактов, открой https://license.unity3d.com/activation,
