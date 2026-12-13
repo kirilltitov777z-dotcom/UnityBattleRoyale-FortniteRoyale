@@ -28,6 +28,7 @@
 
 ## Как получить APK
 
+0. Если Actions в форке выключены — включи их в Settings → Actions → Allow all actions.
 1. Запусти workflow **Get Unity Activation File** (Actions → Run workflow).
 2. Скачай `.alf` из артефактов, открой https://license.unity3d.com/activation,
    получи `Unity_v2019.2.6f1.xlic`.
