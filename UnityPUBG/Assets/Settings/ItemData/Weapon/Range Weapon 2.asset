@@ -19,11 +19,11 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 801a41a7b3f18fe47b80b7432fddbbad, type: 3}
   maximumStack: 1
   defaultStack: 1
-  damage: 10
+  damage: 13
   damageType: 0
   castDelay: 0.1
-  attackCooldown: 1
-  attackRange: 10
+  attackCooldown: 0.85
+  attackRange: 18
   knockbackPower: 1
   requireAmmo: {fileID: 11400000, guid: fb6cd7c9be7a21c4fb33f93a258b7a9e, type: 2}
   movementSpeedMultiplier: 0.5
